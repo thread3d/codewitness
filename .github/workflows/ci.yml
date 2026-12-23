@@ -37,7 +37,7 @@ jobs:
       # The project targets release 25 (pom.xml: maven.compiler.release=25), so the JDK must be 25.
       # cache: maven caches ~/.m2/repository keyed on the poms and the wrapper properties.
       - name: Set up Temurin JDK 25
-        uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '25'
@@ -96,14 +96,14 @@ jobs:
         uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable 2026-10-01
 
       - name: Set up Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 'stable'
 
       # Node 22 resolves to the latest 22.x, which satisfies the TypeScript adapter's 22.18 floor
       # (type stripping is only on by default from 22.18) and the JavaScript adapter's 18.17 floor.
       - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '22'
 
@@ -132,7 +132,7 @@ jobs:
       # driver of its own, and the adapter reports coverage as not measured rather than as zero when none
       # is loaded, so without this the coverage phase would be reported but never exercised.
       - name: Set up PHP
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.3'
           coverage: xdebug
@@ -145,7 +145,7 @@ jobs:
       # WITH is 4.0.20, the Bundler that ships as a default gem with Ruby 4.0, so setup-ruby installs
       # the Bundler the lock names rather than whichever one the image happens to carry.
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: '4.0'
 
